@@ -28,7 +28,7 @@ func newKeysListCmd(g *globalFlags) *cobra.Command {
 	return &cobra.Command{
 		Use:   "list",
 		Short: "List API keys for an environment",
-		RunE: func(cmd *cobra.Command, args []string) error {
+		RunE: func(cmd *cobra.Command, _ []string) error {
 			cfg, err := config.Load(g.configFile)
 			if err != nil {
 				return err

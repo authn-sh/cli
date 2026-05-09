@@ -18,7 +18,7 @@ func newProjectsCmd(g *globalFlags) *cobra.Command {
 	c.AddCommand(&cobra.Command{
 		Use:   "list",
 		Short: "List projects in the current workspace",
-		RunE: func(cmd *cobra.Command, args []string) error {
+		RunE: func(cmd *cobra.Command, _ []string) error {
 			cfg, err := config.Load(g.configFile)
 			if err != nil {
 				return err

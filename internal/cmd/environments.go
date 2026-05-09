@@ -21,7 +21,7 @@ func newEnvironmentsCmd(g *globalFlags) *cobra.Command {
 	listCmd := &cobra.Command{
 		Use:   "list",
 		Short: "List environments in a project",
-		RunE: func(cmd *cobra.Command, args []string) error {
+		RunE: func(cmd *cobra.Command, _ []string) error {
 			cfg, err := config.Load(g.configFile)
 			if err != nil {
 				return err
