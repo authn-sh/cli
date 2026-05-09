@@ -33,14 +33,14 @@ func New(baseURL, secretKey string) *Client {
 	}
 }
 
-type APIError struct {
+type Error struct {
 	Status    int
 	RequestID string
 	Message   string
 	Body      string
 }
 
-func (e *APIError) Error() string {
+func (e *Error) Error() string {
 	if e.Message != "" {
 		return fmt.Sprintf("%d %s (request_id=%s)", e.Status, e.Message, e.RequestID)
 	}
@@ -89,7 +89,7 @@ func (c *Client) Do(ctx context.Context, method, path string, query url.Values, 
 	}
 
 	if resp.StatusCode >= 400 {
-		apiErr := &APIError{
+		apiErr := &Error{
 			Status:    resp.StatusCode,
 			RequestID: resp.Header.Get("X-Request-Id"),
 			Body:      string(respBody),

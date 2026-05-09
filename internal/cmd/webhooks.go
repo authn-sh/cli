@@ -37,7 +37,7 @@ func newWebhooksTailCmd(g *globalFlags) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "tail",
 		Short: "Tail webhook deliveries (polls every 2s; SSE/long-poll lands later)",
-		RunE: func(cmd *cobra.Command, args []string) error {
+		RunE: func(cmd *cobra.Command, _ []string) error {
 			cfg, err := config.Load(g.configFile)
 			if err != nil {
 				return err
@@ -83,4 +83,3 @@ func tailDeliveries(ctx context.Context, client *api.Client, out io.Writer, endp
 		}
 	}
 }
-

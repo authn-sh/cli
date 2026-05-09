@@ -47,7 +47,7 @@ func newConfigSetCmd(g *globalFlags) *cobra.Command {
 		Use:   "set <key> <value>",
 		Short: "Set a config value",
 		Args:  cobra.ExactArgs(2),
-		RunE: func(cmd *cobra.Command, args []string) error {
+		RunE: func(_ *cobra.Command, args []string) error {
 			cfg, err := config.Load(g.configFile)
 			if err != nil {
 				return err
@@ -64,7 +64,7 @@ func newConfigListCmd(g *globalFlags) *cobra.Command {
 	return &cobra.Command{
 		Use:   "list",
 		Short: "List all config values",
-		RunE: func(cmd *cobra.Command, args []string) error {
+		RunE: func(cmd *cobra.Command, _ []string) error {
 			cfg, err := config.Load(g.configFile)
 			if err != nil {
 				return err
@@ -84,7 +84,7 @@ func newConfigUnsetCmd(g *globalFlags) *cobra.Command {
 		Use:   "unset <key>",
 		Short: "Unset a config value",
 		Args:  cobra.ExactArgs(1),
-		RunE: func(cmd *cobra.Command, args []string) error {
+		RunE: func(_ *cobra.Command, args []string) error {
 			cfg, err := config.Load(g.configFile)
 			if err != nil {
 				return err
